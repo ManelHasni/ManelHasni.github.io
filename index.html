@@ -112,7 +112,6 @@
     .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; transition: all 0.3s; }
     .project-card:hover { border-color: var(--rose2); transform: translateY(-5px); box-shadow: 0 12px 32px rgba(232,121,160,0.12); }
 
-    /* Slideshow thumbnail */
     .project-thumb {
       position: relative; width: 100%; height: 160px; overflow: hidden;
       background: linear-gradient(135deg, var(--bg2), var(--card2));
@@ -145,7 +144,6 @@
     .project-card:hover .slide-nav { opacity: 1; }
     .slide-nav.prev { left: 6px; }
     .slide-nav.next { right: 6px; }
-    /* Fallback emoji if no images */
     .project-thumb .thumb-emoji {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       font-size: 2.8rem; z-index: 0;
@@ -158,6 +156,89 @@
     .tag { background: rgba(232,121,160,0.08); border: 1px solid rgba(232,121,160,0.18); color: var(--rose2); padding: 0.18rem 0.55rem; border-radius: 20px; font-size: 0.7rem; font-weight: 500; transition: all 0.2s; }
     .tag:hover { background: rgba(232,121,160,0.18); }
 
+    /* ── CERTIFICATIONS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .cert-card:hover {
+      border-color: var(--violet);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(168,85,247,0.15);
+    }
+    .cert-thumb {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--bg2), var(--card2));
+    }
+    .cert-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .cert-card:hover .cert-thumb img { transform: scale(1.04); }
+    .cert-thumb-fallback {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(232,121,160,0.06));
+    }
+    .cert-body {
+      padding: 0.9rem 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .cert-issuer {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--lavender);
+      letter-spacing: 0.04em;
+    }
+    .cert-issuer-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--violet); flex-shrink: 0;
+    }
+    .cert-name {
+      font-weight: 600;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .cert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.2);
+      color: var(--lavender);
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      margin-top: auto;
+      width: fit-content;
+    }
+
+    /* cert lightbox reuses existing one */
+
     /* ── MODAL ── */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 500; display: none; align-items: center; justify-content: center; padding: 1rem; }
     .modal-overlay.open { display: flex; }
@@ -168,7 +249,6 @@
     .modal-close:hover { color: var(--rose); }
     .modal-body { padding: 1.5rem; }
 
-    /* Modal gallery */
     .modal-gallery {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 0.6rem; margin-bottom: 1.25rem;
@@ -180,7 +260,6 @@
     }
     .modal-gallery img:hover { transform: scale(1.03); border-color: var(--rose2); }
 
-    /* Lightbox */
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 900; display: none; align-items: center; justify-content: center; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; object-fit: contain; }
@@ -228,8 +307,12 @@
       .nav-links { display: none; }
       section { padding: 3rem 1rem; }
       .projects-grid { grid-template-columns: 1fr; }
+      .certs-grid { grid-template-columns: 1fr 1fr; }
       .contact-icons { gap: 1.25rem; }
       .modal-gallery { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+    @media(max-width:480px) {
+      .certs-grid { grid-template-columns: 1fr; }
     }
   </style>
   <script>document.documentElement.classList.add('js');</script>
@@ -246,6 +329,7 @@
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience"><span data-lang="fr">Expérience</span><span data-lang="en">Experience</span></a></li>
     <li><a href="#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a></li>
+    <li><a href="#certifications"><span data-lang="fr">Certifications</span><span data-lang="en">Certifications</span></a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-controls">
@@ -419,14 +503,10 @@
     <div class="project-card fade-in" onclick="openModal('agv')">
       <div class="project-thumb" id="thumb-agv">
         <div class="thumb-emoji">🤖</div>
-        <img src="assets/agv1.jpeg" alt="AGV 1" class="active"
-             onerror="this.style.display='none'">
-        <img src="assets/agv2.jpeg" alt="AGV 2"
-             onerror="this.style.display='none'">
-        <img src="assets/agv3.jpeg" alt="AGV 3"
-             onerror="this.style.display='none'">
-        <img src="assets/agv4.jpeg" alt="AGV 4"
-             onerror="this.style.display='none'">
+        <img src="assets/agv1.jpeg" alt="AGV 1" class="active" onerror="this.style.display='none'">
+        <img src="assets/agv2.jpeg" alt="AGV 2" onerror="this.style.display='none'">
+        <img src="assets/agv3.jpeg" alt="AGV 3" onerror="this.style.display='none'">
+        <img src="assets/agv4.jpeg" alt="AGV 4" onerror="this.style.display='none'">
         <button class="slide-nav prev" onclick="slideThumb(event,'agv',-1)">‹</button>
         <button class="slide-nav next" onclick="slideThumb(event,'agv',1)">›</button>
         <div class="slide-dots" id="dots-agv"></div>
@@ -442,14 +522,10 @@
     <div class="project-card fade-in" onclick="openModal('drone')">
       <div class="project-thumb" id="thumb-drone">
         <div class="thumb-emoji">🚁</div>
-        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/Animation.png"
-             alt="Drone Animation" class="active" onerror="this.style.display='none'">
-        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/controlmodel.png"
-             alt="Control Model" onerror="this.style.display='none'">
-        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/SetDrone.png"
-             alt="Set Drone" onerror="this.style.display='none'">
-        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/WayPts.png"
-             alt="Waypoints" onerror="this.style.display='none'">
+        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/Animation.png" alt="Drone Animation" class="active" onerror="this.style.display='none'">
+        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/controlmodel.png" alt="Control Model" onerror="this.style.display='none'">
+        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/SetDrone.png" alt="Set Drone" onerror="this.style.display='none'">
+        <img src="https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/WayPts.png" alt="Waypoints" onerror="this.style.display='none'">
         <button class="slide-nav prev" onclick="slideThumb(event,'drone',-1)">‹</button>
         <button class="slide-nav next" onclick="slideThumb(event,'drone',1)">›</button>
         <div class="slide-dots" id="dots-drone"></div>
@@ -465,16 +541,11 @@
     <div class="project-card fade-in" onclick="openModal('chatbot')">
       <div class="project-thumb" id="thumb-chatbot">
         <div class="thumb-emoji">💬</div>
-        <img src="assets/chatbot1.jpg" alt="Chatbot 1" class="active"
-             onerror="this.style.display='none'">
-        <img src="assets/chatbot2.jpg" alt="Chatbot 2"
-             onerror="this.style.display='none'">
-        <img src="assets/chatbot3.jpg" alt="Chatbot 3"
-             onerror="this.style.display='none'">
-        <img src="assets/chatbot4.jpg" alt="Chatbot 4"
-             onerror="this.style.display='none'">
-        <img src="assets/chatbot5.jpg" alt="Chatbot 5"
-             onerror="this.style.display='none'">
+        <img src="assets/chatbot1.jpg" alt="Chatbot 1" class="active" onerror="this.style.display='none'">
+        <img src="assets/chatbot2.jpg" alt="Chatbot 2" onerror="this.style.display='none'">
+        <img src="assets/chatbot3.jpg" alt="Chatbot 3" onerror="this.style.display='none'">
+        <img src="assets/chatbot4.jpg" alt="Chatbot 4" onerror="this.style.display='none'">
+        <img src="assets/chatbot5.jpg" alt="Chatbot 5" onerror="this.style.display='none'">
         <button class="slide-nav prev" onclick="slideThumb(event,'chatbot',-1)">‹</button>
         <button class="slide-nav next" onclick="slideThumb(event,'chatbot',1)">›</button>
         <div class="slide-dots" id="dots-chatbot"></div>
@@ -490,18 +561,10 @@
     <div class="project-card fade-in" onclick="openModal('ros2sim')">
       <div class="project-thumb" id="thumb-ros2sim">
         <div class="thumb-emoji">🤖</div>
-        <video class="thumb-video active" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/Mapping%20+%20Localisation.mp4"
-               muted loop playsinline preload="none"
-               onerror="this.style.display='none'"></video>
-        <video class="thumb-video" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/Online%20Navigation%20%26%20Exploration.mp4"
-               muted loop playsinline preload="none"
-               onerror="this.style.display='none'"></video>
-        <video class="thumb-video" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/Target_Reaching.mp4"
-               muted loop playsinline preload="none"
-               onerror="this.style.display='none'"></video>
-        <video class="thumb-video" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/WayPoint_Navigation.mp4"
-               muted loop playsinline preload="none"
-               onerror="this.style.display='none'"></video>
+        <video class="thumb-video active" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/Mapping%20+%20Localisation.mp4" muted loop playsinline preload="none" onerror="this.style.display='none'"></video>
+        <video class="thumb-video" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/Online%20Navigation%20%26%20Exploration.mp4" muted loop playsinline preload="none" onerror="this.style.display='none'"></video>
+        <video class="thumb-video" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/Target_Reaching.mp4" muted loop playsinline preload="none" onerror="this.style.display='none'"></video>
+        <video class="thumb-video" src="https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/WayPoint_Navigation.mp4" muted loop playsinline preload="none" onerror="this.style.display='none'"></video>
         <button class="slide-nav prev" onclick="slideThumb(event,'ros2sim',-1)">‹</button>
         <button class="slide-nav next" onclick="slideThumb(event,'ros2sim',1)">›</button>
         <div class="slide-dots" id="dots-ros2sim"></div>
@@ -517,14 +580,110 @@
     <div class="project-card fade-in" onclick="openModal('labview')">
       <div class="project-thumb" id="thumb-labview">
         <div class="thumb-emoji">🌡️</div>
-        <img src="assets/affiche labview.jpg" alt="LabVIEW" class="active"
-             onerror="this.style.display='none'">
+        <img src="assets/affiche labview.jpg" alt="LabVIEW" class="active" onerror="this.style.display='none'">
         <div class="slide-dots" id="dots-labview"></div>
       </div>
       <div class="project-body">
         <h3><span data-lang="fr">Surveillance Temp/Humidité</span><span data-lang="en">Temp/Humidity Monitor</span> — LabVIEW</h3>
         <p><span data-lang="fr">Acquisition capteurs, interface LabVIEW et envoi cloud en temps réel.</span><span data-lang="en">Sensor acquisition, LabVIEW interface and real-time cloud monitoring.</span></p>
         <div class="tags"><span class="tag">LabVIEW</span><span class="tag">Cloud</span><span class="tag">IoT</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2 class="section-title fade-in">
+    <span class="title-accent">
+      <span data-lang="fr">Certifications</span>
+      <span data-lang="en">Certifications</span>
+    </span>
+  </h2>
+  <div class="certs-grid">
+
+    <!-- Cert 1 -->
+    <div class="cert-card fade-in" onclick="openCertLightbox('assets/Applications of AI for Predictive Maintenance.jpg')">
+      <div class="cert-thumb">
+        <div class="cert-thumb-fallback">🏅</div>
+        <img src="assets/Applications of AI for Predictive Maintenance.jpg"
+             alt="Applications of AI for Predictive Maintenance"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">
+          <span class="cert-issuer-dot"></span>
+          NVIDIA Deep Learning Institute
+        </div>
+        <p class="cert-name">
+          <span data-lang="fr">Applications de l'IA pour la Maintenance Prédictive</span>
+          <span data-lang="en">Applications of AI for Predictive Maintenance</span>
+        </p>
+        <span class="cert-badge"><i class="fas fa-certificate" style="font-size:0.6rem"></i> Certificat</span>
+      </div>
+    </div>
+
+    <!-- Cert 2 -->
+    <div class="cert-card fade-in" onclick="openCertLightbox('assets/Generative AI with Diffusion Models.jpg')">
+      <div class="cert-thumb">
+        <div class="cert-thumb-fallback">🏅</div>
+        <img src="assets/Generative AI with Diffusion Models.jpg"
+             alt="Generative AI with Diffusion Models"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">
+          <span class="cert-issuer-dot"></span>
+          NVIDIA Deep Learning Institute
+        </div>
+        <p class="cert-name">
+          <span data-lang="fr">IA Générative avec les Modèles de Diffusion</span>
+          <span data-lang="en">Generative AI with Diffusion Models</span>
+        </p>
+        <span class="cert-badge"><i class="fas fa-certificate" style="font-size:0.6rem"></i> Certificat</span>
+      </div>
+    </div>
+
+    <!-- Cert 3 -->
+    <div class="cert-card fade-in" onclick="openCertLightbox('assets/Supervised Machine Learning.jpg')">
+      <div class="cert-thumb">
+        <div class="cert-thumb-fallback">🏅</div>
+        <img src="assets/Supervised Machine Learning.jpg"
+             alt="Supervised Machine Learning"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">
+          <span class="cert-issuer-dot"></span>
+          NVIDIA Deep Learning Institute
+        </div>
+        <p class="cert-name">
+          <span data-lang="fr">Apprentissage Automatique Supervisé</span>
+          <span data-lang="en">Supervised Machine Learning</span>
+        </p>
+        <span class="cert-badge"><i class="fas fa-certificate" style="font-size:0.6rem"></i> Certificat</span>
+      </div>
+    </div>
+
+    <!-- Cert 4 -->
+    <div class="cert-card fade-in" onclick="openCertLightbox('assets/Unsupervised Learning, Recommenders, Reinforcement Learning.jpg')">
+      <div class="cert-thumb">
+        <div class="cert-thumb-fallback">🏅</div>
+        <img src="assets/Unsupervised Learning, Recommenders, Reinforcement Learning.jpg"
+             alt="Unsupervised Learning, Recommenders, Reinforcement Learning"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="cert-body">
+        <div class="cert-issuer">
+          <span class="cert-issuer-dot"></span>
+          NVIDIA Deep Learning Institute
+        </div>
+        <p class="cert-name">
+          <span data-lang="fr">Apprentissage Non Supervisé, Systèmes de Recommandation &amp; Apprentissage par Renforcement</span>
+          <span data-lang="en">Unsupervised Learning, Recommenders &amp; Reinforcement Learning</span>
+        </p>
+        <span class="cert-badge"><i class="fas fa-certificate" style="font-size:0.6rem"></i> Certificat</span>
       </div>
     </div>
 
@@ -573,18 +732,18 @@
   </div>
 </div>
 
-<!-- LIGHTBOX -->
+<!-- LIGHTBOX (shared for projects + certs) -->
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
   <button class="lightbox-close" onclick="closeLightbox()">×</button>
-  <button class="lightbox-prev" onclick="lbNav(-1)">‹</button>
+  <button class="lightbox-prev" onclick="lbNav(-1)" id="lb-prev">‹</button>
   <img id="lightbox-img" src="" alt="">
-  <button class="lightbox-next" onclick="lbNav(1)">›</button>
+  <button class="lightbox-next" onclick="lbNav(1)" id="lb-next">›</button>
 </div>
 
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
-/* ── BASE URL for GitHub raw assets ── */
+/* ── BASE URL ── */
 const RAW = 'https://raw.githubusercontent.com/ManelHasni/ManelHasni.github.io/main/assets/';
 const RAW_DRONE = 'https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor-Simulation-and-Control/main/Images/';
 
@@ -613,12 +772,7 @@ const modals = {
   },
   agv: {
     title: 'AGV Autonome — Sécurité Industrielle',
-    images: [
-      RAW + 'agv1.jpeg',
-      RAW + 'agv2.jpeg',
-      RAW + 'agv3.jpeg',
-      RAW + 'agv4.jpeg'
-    ],
+    images: [RAW+'agv1.jpeg', RAW+'agv2.jpeg', RAW+'agv3.jpeg', RAW+'agv4.jpeg'],
     desc: `Robot AGV autonome pour la sécurité industrielle. Détection des Équipements de Protection Individuelle (EPI) via YOLO/Roboflow avec une précision de 90 à 95% en test, renforçant la sécurité des opérateurs sur site. Prédiction de la chute d'objets en temps réel réduisant les risques d'accident. Transport de charges lourdes avec navigation SLAM sous ROS2, automatisant une tâche à forte pénibilité manuelle.`,
     tags: ['ROS2','YOLO','Roboflow','SLAM','OpenCV','Python','Raspberry Pi'],
     links: [{ label: '→ GitHub', url: 'https://github.com/ManelHasni' }]
@@ -626,11 +780,8 @@ const modals = {
   drone: {
     title: "Conception et Contrôle d'un Drone — SolidWorks & MATLAB",
     images: [
-      RAW_DRONE + 'Animation.png',
-      RAW_DRONE + 'controlmodel.png',
-      RAW_DRONE + 'SetDrone.png',
-      RAW_DRONE + 'WayPts.png',
-      RAW_DRONE + 'GenerateSignals.png'
+      RAW_DRONE+'Animation.png', RAW_DRONE+'controlmodel.png',
+      RAW_DRONE+'SetDrone.png', RAW_DRONE+'WayPts.png', RAW_DRONE+'GenerateSignals.png'
     ],
     desc: `Modélisation CAO complète sous SolidWorks (pièces, assemblages, cinématique, analyse statique). Modélisation dynamique du drone sous MATLAB/Simulink pour la simulation du comportement en vol et le design du contrôleur.`,
     tags: ['SolidWorks','MATLAB','Simulink','CAD','Dynamique','Contrôle'],
@@ -638,13 +789,7 @@ const modals = {
   },
   chatbot: {
     title: 'Chatbot Intelligent NLP — Agence de Voyage',
-    images: [
-      RAW + 'chatbot1.jpg',
-      RAW + 'chatbot2.jpg',
-      RAW + 'chatbot3.jpg',
-      RAW + 'chatbot4.jpg',
-      RAW + 'chatbot5.jpg'
-    ],
+    images: [RAW+'chatbot1.jpg', RAW+'chatbot2.jpg', RAW+'chatbot3.jpg', RAW+'chatbot4.jpg', RAW+'chatbot5.jpg'],
     desc: `Développement d'un chatbot intelligent pour une agence de voyage basé sur le traitement du langage naturel (NLP). Compréhension du langage naturel et extraction d'entités. Recommandations et réservations personnalisées basées sur les préférences de l'utilisateur.`,
     tags: ['NLP','Python','Deep Learning','Chatbot','Entity Extraction'],
     links: []
@@ -664,9 +809,7 @@ const modals = {
   },
   labview: {
     title: 'Détection Température & Humidité — LabVIEW & Cloud',
-    images: [
-      RAW + 'affiche labview.jpg'
-    ],
+    images: [RAW+'affiche labview.jpg'],
     desc: `Système de surveillance IoT avec acquisition des données via des capteurs physiques et une interface LabVIEW intuitive. Envoi et visualisation des données en temps réel sur le cloud pour un monitoring à distance.`,
     tags: ['LabVIEW','IoT','Cloud','Capteurs','Monitoring','Temps réel'],
     links: []
@@ -691,14 +834,12 @@ function initThumbs() {
     }, 400);
   });
 
-  // Video slideshow for ros2sim
   (function() {
     const id = 'ros2sim';
     const el = document.getElementById('thumb-' + id);
     if (!el) return;
     const videos = Array.from(el.querySelectorAll('video'));
     thumbState[id] = { imgs: videos, cur: 0, isVideo: true };
-    // Build dots
     const dotsEl = document.getElementById('dots-' + id);
     if (dotsEl && videos.length > 1) {
       dotsEl.innerHTML = videos.map((_,i) =>
@@ -707,7 +848,6 @@ function initThumbs() {
     }
     if (videos.length > 0) {
       el.querySelector('.thumb-emoji').style.display = 'none';
-      // Play first video when card hovers
       const card = el.closest('.project-card');
       card.addEventListener('mouseenter', () => {
         const cur = videos[thumbState[id].cur];
@@ -716,7 +856,6 @@ function initThumbs() {
       card.addEventListener('mouseleave', () => {
         videos.forEach(v => { v.pause(); v.currentTime = 0; });
       });
-      // Auto-rotate every 5s
       setInterval(() => {
         const st = thumbState[id];
         videos[st.cur].classList.remove('active');
@@ -784,7 +923,7 @@ function startAutoSlide(id) {
 }
 
 /* ── MODAL ── */
-let lbImages = [], lbCur = 0;
+let lbImages = [], lbCur = 0, lbSingle = false;
 
 function openModal(id) {
   const d = modals[id];
@@ -794,10 +933,10 @@ function openModal(id) {
   document.getElementById('modal-links').innerHTML = d.links.map(l => `<a href="${l.url}" class="modal-link" target="_blank">${l.label}</a>`).join('');
 
   lbImages = d.images || [];
+  lbSingle = false;
   const gallery = document.getElementById('modal-gallery');
 
   if (d.videos && d.videos.length > 0) {
-    // Render video gallery
     gallery.style.display = 'grid';
     gallery.style.gridTemplateColumns = 'repeat(auto-fill, minmax(260px, 1fr))';
     gallery.innerHTML = d.videos.map((v, i) =>
@@ -829,16 +968,35 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
-/* ── LIGHTBOX ── */
-function openLightbox(idx) {
-  lbCur = idx;
-  document.getElementById('lightbox-img').src = lbImages[idx];
+/* ── CERT LIGHTBOX (single image, no nav) ── */
+function openCertLightbox(src) {
+  lbImages = [src];
+  lbCur = 0;
+  lbSingle = true;
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lb-prev').style.display = 'none';
+  document.getElementById('lb-next').style.display = 'none';
   document.getElementById('lightbox').classList.add('open');
 }
+
+/* ── PROJECT LIGHTBOX ── */
+function openLightbox(idx) {
+  lbSingle = false;
+  lbCur = idx;
+  document.getElementById('lightbox-img').src = lbImages[idx];
+  document.getElementById('lb-prev').style.display = lbImages.length > 1 ? 'flex' : 'none';
+  document.getElementById('lb-next').style.display = lbImages.length > 1 ? 'flex' : 'none';
+  document.getElementById('lightbox').classList.add('open');
+}
+
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lb-prev').style.display = 'flex';
+  document.getElementById('lb-next').style.display = 'flex';
 }
+
 function lbNav(dir) {
+  if (lbSingle || lbImages.length <= 1) return;
   lbCur = (lbCur + dir + lbImages.length) % lbImages.length;
   document.getElementById('lightbox-img').src = lbImages[lbCur];
 }
@@ -934,7 +1092,6 @@ function toggleLang() {
   anim();
 })();
 
-/* ── INIT THUMBNAILS after DOM ready ── */
 window.addEventListener('load', initThumbs);
 </script>
 </body>
