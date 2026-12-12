@@ -571,6 +571,20 @@
       </div>
     </div>
 
+    <!-- SMART BMS -->
+    <div class="project-card fade-in" onclick="openModal('smartbms')">
+      <div class="project-thumb">
+        <div class="thumb-emoji">🔋</div>
+        <video class="active" src="assets/simulation_smart_BMS.mp4#t=0.5" muted loop playsinline preload="metadata"
+          onmouseenter="this.play()" onmouseleave="this.pause()" onerror="this.style.display='none'"></video>
+      </div>
+      <div class="project-body">
+        <h3><span data-lang="fr">Smart BMS — Gestion de batteries par IA</span><span data-lang="en">Smart BMS — AI Battery Management</span></h3>
+        <p><span data-lang="fr">Simulation d'un pack 10S / 36 V, détection de défauts par machine learning, diagnostic expliqué, estimation de la durée de vie (RUL) et supervision de flotte.</span><span data-lang="en">10S / 36 V pack simulation, machine-learning fault detection, explainable diagnosis, remaining useful life (RUL) estimation and fleet monitoring.</span></p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">Machine Learning</span><span class="tag">BMS</span><span class="tag">RUL</span></div>
+      </div>
+    </div>
+
     <!-- ROS2 SIMULATION -->
     <div class="project-card fade-in" onclick="openModal('ros2sim')">
       <div class="project-thumb" id="thumb-ros2sim">
@@ -815,6 +829,14 @@ const modals = {
     desc: `Assistant conversationnel pour le robot d'accueil CRUZR, fonctionnant 100 % en local (Ollama, Mistral, bge-m3), sans aucune donnée envoyée dans le cloud.\n\n• RAG multilingue — base de connaissances indexée par embeddings : une question en arabe retrouve la réponse écrite en français\n• Anti-hallucination — seuil de similarité puis vérification par le LLM ; si la base ne sait pas, le robot renvoie vers l'accueil\n• Filtre médical — aucune réponse médicale, réponse fixe dans la langue du visiteur\n• Contexte conversationnel — les questions de suite sont comprises\n• Outils sécurisés — navigation et télévision avec liste blanche et confirmation obligatoire\n• Interface vocale (faster-whisper) et interface Java Swing avec visage animé\n• Feedback utilisateur pour améliorer le système`,
     tags: ['LLM','RAG','Ollama','Mistral','bge-m3','Python','Java Swing','Whisper','NLP'],
     links: [{ label: '→ GitHub', url: 'https://github.com/ManelHasni/Chatbot-conversationnel' }]
+  },
+  smartbms: {
+    title: "Smart BMS — Gestion intelligente de batteries (ML & RUL)",
+    images: [],
+    videos: [{ src: 'assets/simulation_smart_BMS.mp4', label: 'Démo de simulation Smart BMS' }],
+    desc: `Application de bureau (Python / PySide6) qui simule un pack de batteries 10S / 36 V, détecte les défauts par apprentissage automatique, explique son diagnostic, estime la durée de vie restante (RUL) et supervise une flotte de packs.\n\nProjet réalisé lors d'un stage d'ingénieur sur la gestion de batteries de véhicules électriques légers (vélomobiles, e-bikes).\n\n• Simulation d'un pack de batteries 10S / 36 V\n• Détection de défauts par apprentissage automatique\n• Diagnostic expliqué\n• Estimation de la durée de vie restante (RUL)\n• Supervision d'une flotte de packs`,
+    tags: ['Python','PySide6','Machine Learning','BMS','RUL','Simulation','Batteries','Véhicules électriques'],
+    links: []
   },
   ros2sim: {
     title: 'Autonomous Robot Simulation — ROS 2 Jazzy',
