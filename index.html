@@ -1,4 +1,3 @@
-@@ -1,1098 +1,1098 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark">
 <head>
@@ -558,6 +557,20 @@
       </div>
     </div>
 
+    <!-- CRUZR -->
+    <div class="project-card fade-in" onclick="openModal('cruzr')">
+      <div class="project-thumb">
+        <div class="thumb-emoji">🏥</div>
+        <video class="active" src="assets/cruzr-demo.mp4.mp4#t=0.5" muted loop playsinline preload="metadata"
+          onmouseenter="this.play()" onmouseleave="this.pause()" onerror="this.style.display='none'"></video>
+      </div>
+      <div class="project-body">
+        <h3><span data-lang="fr">CRUZR — Chatbot d'accueil hospitalier</span><span data-lang="en">CRUZR — Hospital reception chatbot</span></h3>
+        <p><span data-lang="fr">Assistant multilingue (FR/EN/ES/AR), RAG, filtre médical et interface vocale, 100 % local avec Ollama.</span><span data-lang="en">Multilingual assistant (FR/EN/ES/AR) with RAG, medical-advice filter and voice interface, 100% local with Ollama.</span></p>
+        <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">Ollama</span><span class="tag">Python</span><span class="tag">Java</span></div>
+      </div>
+    </div>
+
     <!-- ROS2 SIMULATION -->
     <div class="project-card fade-in" onclick="openModal('ros2sim')">
       <div class="project-thumb" id="thumb-ros2sim">
@@ -647,10 +660,9 @@
     </div>
 
     <!-- Cert 3 -->
-    <div class="cert-card fade-in" onclick="openCertLightbox('assets/Supervised Machine Learning.jpg')">
+    <div class="cert-card fade-in" onclick="openCertLightbox('assets/Supervised Machine Learning..jpg')">
       <div class="cert-thumb">
         <div class="cert-thumb-fallback">🏅</div>
-        <img src="assets/Supervised Machine Learning.jpg"
         <img src="assets/Supervised Machine Learning..jpg"
              alt="Supervised Machine Learning"
              onerror="this.style.display='none'">
@@ -795,6 +807,14 @@ const modals = {
     desc: `Développement d'un chatbot intelligent pour une agence de voyage basé sur le traitement du langage naturel (NLP). Compréhension du langage naturel et extraction d'entités. Recommandations et réservations personnalisées basées sur les préférences de l'utilisateur.`,
     tags: ['NLP','Python','Deep Learning','Chatbot','Entity Extraction'],
     links: []
+  },
+  cruzr: {
+    title: "CRUZR — Chatbot d'accueil hospitalier multilingue (LLM & RAG)",
+    images: [],
+    videos: [{ src: 'assets/cruzr-demo.mp4.mp4', label: 'Démo CRUZR' }],
+    desc: `Assistant conversationnel pour le robot d'accueil CRUZR, fonctionnant 100 % en local (Ollama, Mistral, bge-m3), sans aucune donnée envoyée dans le cloud.\n\n• RAG multilingue — base de connaissances indexée par embeddings : une question en arabe retrouve la réponse écrite en français\n• Anti-hallucination — seuil de similarité puis vérification par le LLM ; si la base ne sait pas, le robot renvoie vers l'accueil\n• Filtre médical — aucune réponse médicale, réponse fixe dans la langue du visiteur\n• Contexte conversationnel — les questions de suite sont comprises\n• Outils sécurisés — navigation et télévision avec liste blanche et confirmation obligatoire\n• Interface vocale (faster-whisper) et interface Java Swing avec visage animé\n• Feedback utilisateur pour améliorer le système`,
+    tags: ['LLM','RAG','Ollama','Mistral','bge-m3','Python','Java Swing','Whisper','NLP'],
+    links: [{ label: '→ GitHub', url: 'https://github.com/ManelHasni/Chatbot-conversationnel' }]
   },
   ros2sim: {
     title: 'Autonomous Robot Simulation — ROS 2 Jazzy',
