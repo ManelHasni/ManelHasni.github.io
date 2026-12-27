@@ -499,6 +499,25 @@
   <h2 class="section-title fade-in"><span class="title-accent"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></span></h2>
   <div class="projects-grid">
 
+    <!-- MES -->
+    <div class="project-card fade-in" onclick="openModal('mes')">
+      <div class="project-thumb" id="thumb-mes">
+        <div class="thumb-emoji">🏭</div>
+        <img src="assets/1.png" alt="Cockpit MES : accueil" class="active" style="object-position:left top" onerror="this.style.display='none'">
+        <img src="assets/2.png" alt="Cockpit MES : arrêts et maintenance" style="object-position:left top" onerror="this.style.display='none'">
+        <img src="assets/3.png" alt="Cockpit MES : production" style="object-position:left top" onerror="this.style.display='none'">
+        <img src="assets/4.png" alt="Cockpit MES : matière et température" style="object-position:left top" onerror="this.style.display='none'">
+        <button class="slide-nav prev" onclick="slideThumb(event,'mes',-1)">‹</button>
+        <button class="slide-nav next" onclick="slideThumb(event,'mes',1)">›</button>
+        <div class="slide-dots" id="dots-mes"></div>
+      </div>
+      <div class="project-body">
+        <h3>Cockpit MES — <span data-lang="fr">Suivi de production</span><span data-lang="en">Production Monitoring</span></h3>
+        <p><span data-lang="fr">Acquisition des données machine via MQTT, suivi des arrêts, de la production, de la matière première et de la température.</span><span data-lang="en">Machine data acquisition over MQTT, with downtime, production, raw material and temperature tracking.</span></p>
+        <div class="tags"><span class="tag">MES</span><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Dashboard</span></div>
+      </div>
+    </div>
+
     <!-- AGV -->
     <div class="project-card fade-in" onclick="openModal('agv')">
       <div class="project-thumb" id="thumb-agv">
@@ -777,6 +796,13 @@ const RAW_DRONE = 'https://raw.githubusercontent.com/ManelHasni/6-Dof-Quadcoptor
 
 /* ── MODAL DATA ── */
 const modals = {
+  mes: {
+    title: 'Cockpit MES — Système de suivi de production',
+    images: ['assets/1.png', 'assets/2.png', 'assets/3.png', 'assets/4.png'],
+    desc: `Élaboration d'un MES (Manufacturing Execution System) à partir d'une carte d'acquisition qui mesure le niveau de matière première (0 à 100 %) et la température (20 à 150 °C), et lit 5 entrées TOR : pièce conforme, pièce non conforme, défaut d'alimentation, défaut de pression et arrêt opérateur.\n\n• Accueil : niveau de matière, température, production du jour, état machine et alertes\n• Arrêts et maintenance : historique filtrable par type et par date, MTTR, MTBF, disponibilité, maintenabilité, fiabilité et courbes\n• Production : pièces conformes, non conformes et totales par jour\n• Matière et température : consommation par jour, semaine ou mois, et historique des dépassements de 70 °C filtrable par date`,
+    tags: ['MES','ESP32','MQTT','Base de données','Dashboard','MTTR / MTBF','IoT industriel'],
+    links: []
+  },
   sabrobotics: {
     title: "Mémoire de Fin d'Études — Sabrobotics",
     images: [],
@@ -864,7 +890,7 @@ const modals = {
 const thumbState = {};
 
 function initThumbs() {
-  ['agv','drone','chatbot','labview'].forEach(id => {
+  ['mes','agv','drone','chatbot','labview'].forEach(id => {
     const el = document.getElementById('thumb-' + id);
     if (!el) return;
     setTimeout(() => {
